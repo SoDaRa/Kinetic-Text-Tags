@@ -254,7 +254,7 @@ init python:
             super(ChaosText, self).__init__(**kwargs) #REMEMBER TO RENAME HERE TO YOUR CLASS
 
             # Create our child
-            self.child = renpy.text.text.Text(orig_text)
+            self.child = renpy.text.text.Text(orig_text, style="say_dialogue")
             self.orig_text = orig_text
             self.last_style = None # This will be used for renders if the user wants to stop chaos text
 
@@ -508,7 +508,7 @@ init python:
         for kind,text in contents:
             if kind == renpy.TEXT_TEXT:
                 for char in text:                                            # Extract every character from the string
-                    char_text = Text(my_style.apply_style(char))             # Create a Text displayable with our styles applied
+                    char_text = Text(my_style.apply_style(char), style="say_dialogue") # Create a Text displayable with our styles applied
                     char_disp = BounceText(char_text, char_offset, amp=amp, period=period, speed=speed) # Put the Text into the Wrapper
                     new_list.append((renpy.TEXT_DISPLAYABLE, char_disp))     # Add it back in as a displayable
                     char_offset += 1
@@ -555,7 +555,7 @@ init python:
                     if char == ' ':
                         new_list.append((renpy.TEXT_TEXT, ' ')) # Skips blank space since looks weird counting it
                         continue
-                    char_text = Text(my_style.apply_style(char))
+                    char_text = Text(my_style.apply_style(char), style="say_dialogue")
                     char_disp = FadeInText(char_text, my_index, fade_time, slide_distance)
                     new_list.append((renpy.TEXT_DISPLAYABLE, char_disp))
                     my_index += 1
@@ -584,7 +584,7 @@ init python:
         for kind,text in contents:
             if kind == renpy.TEXT_TEXT:
                 for char in text:
-                    char_text = Text(my_style.apply_style(char))
+                    char_text = Text(my_style.apply_style(char), style="say_dialogue")
                     char_disp = ScareText(char_text, argument)
                     new_list.append((renpy.TEXT_DISPLAYABLE, char_disp))
             elif kind == renpy.TEXT_TAG:
@@ -634,7 +634,7 @@ init python:
         for kind,text in contents:
             if kind == renpy.TEXT_TEXT:
                 for char in text:
-                    char_text = Text(my_style.apply_style(char))
+                    char_text = Text(my_style.apply_style(char), style="say_dialogue")
                     char_disp = RotateText(char_text, argument)
                     new_list.append((renpy.TEXT_DISPLAYABLE, char_disp))
             elif kind == renpy.TEXT_TAG:
@@ -690,7 +690,7 @@ init python:
         for kind,text in contents:
             if kind == renpy.TEXT_TEXT:
                 for char in text:
-                    char_text = Text(my_style.apply_style(char))
+                    char_text = Text(my_style.apply_style(char), style="say_dialogue")
                     char_disp = MoveText(char_text)
                     new_list.append((renpy.TEXT_DISPLAYABLE, char_disp))
             elif kind == renpy.TEXT_TAG:
@@ -786,7 +786,7 @@ init python:
                     if chao_tag:
                         char_disp = ChaosText(my_style.apply_style(char))
                     else:
-                        char_disp = Text(my_style.apply_style(char))
+                        char_disp = Text(my_style.apply_style(char), style="say_dialogue")
                     # Apply further Wraps
                         # Be sure to consider if the order will be important to you
                     if bt_tag is not None:
